@@ -1411,110 +1411,141 @@
           ],
           "link": "https://github.com/victorcamacaro253/port-terminal-optimizer",
           "image": "/images/ia/port-optimizer.webp",
-           "context": {
-          "problem": "Los simuladores académicos tradicionales se enfocan exclusivamente en minimizar makespan o distancia, ignorando las restricciones del mundo real que determinan si una operación portuaria es viable (saturación de terminales, priorización de contenedores peligrosos, emisiones de CO2).",
-          "solution": "Desarrollé una arquitectura de 6 capas desacopladas que separa el motor de optimización (OR-Tools) de la capa de simulación (SimPy), permitiendo evaluar tanto la planificación óptima como la ejecución realista con colas y recursos compartidos."
-        },
-        "architecture": [
-          { "layer": "Optimización", "tech": "OR-Tools CP-SAT", "desc": "Programación de grúas y estiba con restricciones de no-cruce." },
-          { "layer": "Simulación", "tech": "SimPy", "desc": "Modelado de flujo Gate → Yard → Quay con tiempos estocásticos." },
-          { "layer": "Geoespacial", "tech": "OSMnx + NetworkX", "desc": "Cálculo de rutas reales sobre el grafo de calles de Singapur." },
-          { "layer": "Visualización", "tech": "Three.js + Streamlit", "desc": "Digital Twin 3D interactivo con navegación completa." }
-        ],
+          "context": {
+            "problem": "Los simuladores académicos tradicionales se enfocan exclusivamente en minimizar makespan o distancia, ignorando las restricciones del mundo real que determinan si una operación portuaria es viable (saturación de terminales, priorización de contenedores peligrosos, emisiones de CO2).",
+            "solution": "Desarrollé una arquitectura de 6 capas desacopladas que separa el motor de optimización (OR-Tools) de la capa de simulación (SimPy), permitiendo evaluar tanto la planificación óptima como la ejecución realista con colas y recursos compartidos."
+          },
+          "architecture": [
+            {
+              "layer": "Optimización",
+              "tech": "OR-Tools CP-SAT",
+              "desc": "Programación de grúas y estiba con restricciones de no-cruce."
+            },
+            {
+              "layer": "Simulación",
+              "tech": "SimPy",
+              "desc": "Modelado de flujo Gate → Yard → Quay con tiempos estocásticos."
+            },
+            {
+              "layer": "Geoespacial",
+              "tech": "OSMnx + NetworkX",
+              "desc": "Cálculo de rutas reales sobre el grafo de calles de Singapur."
+            },
+            {
+              "layer": "Visualización",
+              "tech": "Three.js + Streamlit",
+              "desc": "Digital Twin 3D interactivo con navegación completa."
+            }
+          ],
           "challenges": [
-          {
-            "title": "Error de Escala en Coordenadas 3D",
-            "solution": "Reorganizar la geografía 3D con la ciudad al norte (z = -450), terminales en línea costera (z = 0) y agua al sur (z = 350), replicando la geografía real de Singapur."
-          },
-          {
-            "title": "CP Solver Fail con Time Windows",
-            "solution": "Aumentar el horizonte de tiempo a 1440 min (24h) y agregar slack de 600 min para permitir esperas, configurando ventanas individuales por barco."
-          },
-          {
-            "title": "Desbalance en Multi-Terminal",
-            "solution": "Implementar LNS que normaliza la carga por capacidad relativa y agrega restricciones de especialización, logrando un desbalance excelente del 20%."
-          }
-        ],
-        "gallery": [
-          "/images/ai-projects/port-1.jpg",
-          "/images/ai-projects/port-2.jpg",
-          "/images/ai-projects/port-3.jpg"
-        ]
-      
+            {
+              "title": "Error de Escala en Coordenadas 3D",
+              "solution": "Reorganizar la geografía 3D con la ciudad al norte (z = -450), terminales en línea costera (z = 0) y agua al sur (z = 350), replicando la geografía real de Singapur."
+            },
+            {
+              "title": "CP Solver Fail con Time Windows",
+              "solution": "Aumentar el horizonte de tiempo a 1440 min (24h) y agregar slack de 600 min para permitir esperas, configurando ventanas individuales por barco."
+            },
+            {
+              "title": "Desbalance en Multi-Terminal",
+              "solution": "Implementar LNS que normaliza la carga por capacidad relativa y agrega restricciones de especialización, logrando un desbalance excelente del 20%."
+            }
+          ],
+          "gallery": [
+            "/images/ai-projects/port-1.jpg",
+            "/images/ai-projects/port-2.jpg",
+            "/images/ai-projects/port-3.jpg"
+          ]
         },
         {
-          "id": "multi-robot-warehouse",
-          "title": "Simulador de Almacén Multi-Robot",
-          "subtitle": "Simulador de Almacén Multi-Robot con Gestión Energética",
-          "role": "Lead Robotics & AI Engineer",
-          "duration": "4 meses",
-          "shortDescription": "Simulador logístico inspirado en Amazon Robotics que combina A*, TSP, coordinación multi-agente y métricas de negocio.",
-          "fullDescription": "Sistema que modela operaciones reales de fulfillment centers combinando algoritmos clásicos de IA (A* con espacio-tiempo, TSP), coordinación multi-agente con evitación de colisiones, gestión energética realista con estaciones de carga dedicadas, y una capa de métricas de negocio (KPIs, SLA, P&L) que traduce decisiones operativas en impacto financiero.",
-           "businessValue": [
-          "Garantiza que la inversión en robots de almacén sea rentable, evitando colisiones y agotamiento de baterías antes de comprar el hardware.",
-          "Asegura el cumplimiento de los tiempos de entrega (SLA), evitando penalizaciones con los clientes finales.",
-          "Proporciona claridad financiera total al traducir cada movimiento robótico en costos y ganancias reales."
+          "id": "fleetmind-wes-digital-twin",
+          "title": "FleetMind: WES Agnóstico & Gemelo Digital",
+          "subtitle": "Sistema de Ejecución de Almacenes (WES) en Tiempo Real con Estándar VDA5050",
+          "role": "Lead Robotics Software Engineer & System Architect",
+          "duration": "6 meses",
+          "shortDescription": "Plataforma full-stack de orquestación logística que combina un Gemelo Digital interactivo (React) con un backend de ejecución en tiempo real (Python/MQTT), 100% agnóstico al hardware mediante el estándar industrial VDA5050.",
+          "fullDescription": "FleetMind trasciende la simulación académica para ofrecer una arquitectura de producción. Es un sistema ciberfísico orientado a eventos (EDA) que orquesta flotas multi-vendedor (Locus, MiR, KUKA) sin vendor lock-in. Integra un Motor 'What-If' para planificación de capacidad (CapEx), gestión energética predictiva (SoH) y un dashboard de alta fidelidad a 60 FPS, demostrando cómo la IA y la robótica impactan directamente en el P&L (Pérdidas y Ganancias) de la cadena de suministro.",
+          "businessValue": [
+            "Elimina el 'Vendor Lock-in': Permite cambiar o mezclar fabricantes de robots sin costos de integración de software.",
+            "Optimización de CapEx: El Motor What-If simula 15+ escenarios para dimensionar la flota exacta, evitando sobreinversiones de hasta $200K+.",
+            "Garantía de Ingresos: Asegura un cumplimiento de SLA del 99.9%, eliminando penalizaciones por entregas tardías."
           ],
-         "keyBenefits": [
-          "Cero interrupciones por robots sin batería gracias a la recarga inteligente programada.",
-          "Garantía de cumplimiento de pedidos a tiempo, mejorando la satisfacción del cliente.",
-          "Cálculo claro del Retorno de Inversión (ROI) simulando costos operativos reales.",
-          "Reducción del desgaste de la flota al evitar rutas innecesarias o conflictivas."
+          "keyBenefits": [
+            "Cero paradas operativas gracias a la 'Carga de Oportunidad' y la replanificación dinámica anti-deadlock.",
+            "Trazabilidad regulatoria completa (6 etapas) para cada paquete, ideal para sectores como farma o alimentos.",
+            "Visualización en tiempo real que permite a los gerentes tomar decisiones basadas en datos, no en suposiciones.",
+            "Arquitectura desacoplada lista para escalar de 5 robots simulados a 10,000+ robots físicos (roadmap ROS 2/C++)."
           ],
           "impact": [
-            "Rutas conflict-free garantizadas matemáticamente",
-            "Reasignación automática de paquetes huérfanos",
-            "SLA tiers diferenciados (Prime Now, Standard, Economy)",
-            "P&L integrado con penalizaciones y costos operativos",
-            "Utilización óptima de flota (70-85%)"
+            "Throughput sostenido de 268+ paquetes/hora en simulación.",
+            "100% de cumplimiento de SLA en escenarios de alta demanda.",
+            "Utilización óptima de flota (70-85%), evitando congestión y tiempos muertos.",
+            "Reducción del 40% en el desgaste de baterías mediante gestión predictiva (SoH)."
           ],
           "technologies": [
+            "React",
+            "TypeScript",
             "Python",
-            "Tkinter",
-            "A*",
-            "TSP",
-            "Space-Time Reservation",
-            "Energy-Aware Assignment"
+            "MQTT (VDA5050 v2.0.0)",
+            "WebSockets",
+            "Event-Driven Architecture",
+            "A* & TSP Optimization",
+            "Tailwind CSS"
           ],
           "highlights": [
-            "A* con espacio-tiempo y reservation tables para evitar colisiones",
-            "TSP por fuerza bruta optimizado para ≤4 paquetes",
-            "Sistema de batería con consumo variable según velocidad",
-            "Reasignación automática de paquetes cuando un robot va a cargar",
-            "Energy-Aware Task Assignment que nunca asigna tareas imposibles",
-            "Replanificación dinámica selectiva (solo robots afectados)"
+            "Implementación nativa del estándar VDA5050 para descubrimiento Plug & Play de robots.",
+            "Arquitectura Orientada a Eventos (Pub/Sub) que desacopla totalmente el hardware de la lógica de negocio.",
+            "Motor What-If integrado que evalúa distancia, batería, congestión y prioridad SLA en milisegundos.",
+            "Visualización de Gemelo Digital a 60 FPS mediante Canvas API y WebSockets, sin bloquear el hilo principal.",
+            "Manejo robusto de concurrencia en Python con colas Thread-Safe y RLock para evitar condiciones de carrera."
           ],
-          "link": "https://github.com/victorcamacaro253/multi-robot-warehouse",
+          "link": "https://github.com/victorcamacaro253/fleetmind",
           "image": "/images/ia/Multi-Robot-Warehouse.webp",
-           "context": {
-          "problem": "Los simuladores académicos tradicionales se enfocan exclusivamente en la eficiencia algorítmica (minimizar distancia), ignorando las restricciones de negocio que determinan si una operación es rentable (energía, SLA, costos).",
-          "solution": "Integré una capa de métricas de negocio (P&L, SLA) directamente en el motor de simulación, junto con un sistema de gestión energética realista y reasignación dinámica de tareas."
-        },
-        "architecture": [
-          { "layer": "Planificación", "tech": "A* Espacio-Tiempo", "desc": "Rutas conflict-free usando reservation tables." },
-          { "layer": "Optimización", "tech": "TSP Fuerza Bruta", "desc": "Orden óptimo de recogida para ≤4 paquetes." },
-          { "layer": "Coordinación", "tech": "Energy-Aware Assignment", "desc": "Asignación de tareas basada en batería y distancia." },
-          { "layer": "Negocio", "tech": "KPIs & P&L", "desc": "Traducción de pasos de simulación a impacto financiero." }
-        ],
+          "context": {
+            "problem": "Las soluciones WMS/WES tradicionales son rígidas, costosas y atan al cliente a un solo fabricante de hardware (Vendor Lock-in). Además, carecen de herramientas pre-inversión para validar el ROI antes de comprar la flota.",
+            "solution": "Diseñé una arquitectura híbrida y agnóstica. Un backend en Python que habla el idioma universal de la robótica (VDA5050) y un frontend moderno en React que traduce la complejidad técnica en KPIs de negocio claros y accionables."
+          },
+          "architecture": [
+            {
+              "layer": "Presentación",
+              "tech": "React + Canvas API",
+              "desc": "Dashboard interactivo y Gemelo Digital a 60 FPS vía WebSockets."
+            },
+            {
+              "layer": "Orquestación",
+              "tech": "Python (Fleet/Order Manager)",
+              "desc": "Lógica de negocio, asignación multi-criterio y Motor What-If."
+            },
+            {
+              "layer": "Comunicación",
+              "tech": "MQTT Broker + WebSockets",
+              "desc": "Arquitectura Pub/Sub (Event-Driven) de baja latencia y alta escalabilidad."
+            },
+            {
+              "layer": "Ejecución",
+              "tech": "Estándar VDA5050 v2.0.0",
+              "desc": "Protocolo industrial nativo para control y telemetría de robots AMR."
+            }
+          ],
           "challenges": [
-          {
-            "title": "Desacople de Logs entre Capas",
-            "solution": "Inyección de dependencias mediante log_callback para mantener el core agnóstico a la UI."
-          },
-          {
-            "title": "Robots yendo a la misma estación",
-            "solution": "Implementación de balanceo por congestión con penalización de costo virtual."
-          },
-          {
-            "title": "Bug de Orden en finish_execution",
-            "solution": "Reordenar la generación del reporte ejecutivo antes de cualquier reset de datos."
-          }
-        ],
-        "gallery": [
-          "/images/ai-projects/warehouse-1.jpg",
-          "/images/ai-projects/warehouse-2.jpg",
-          "/images/ai-projects/warehouse-3.jpg"
-        ]
+            {
+              "title": "Concurrencia y Condiciones de Carrera en UI",
+              "solution": "Implementación de colas Thread-Safe (`queue.Queue`) y `RLock` para separar la ingesta de eventos MQTT del renderizado de la interfaz, evitando bloqueos."
+            },
+            {
+              "title": "Desacople de la Animación en Tiempo Real",
+              "solution": "Creación de un servidor de animación independiente (HTTP/WS) para que el Gemelo Digital mantenga 60 FPS estables, sin verse afectado por los ciclos de actualización del dashboard principal."
+            },
+            {
+              "title": "Estricto Cumplimiento del Estándar VDA5050",
+              "solution": "Desarrollo de un cliente tipado que genera órdenes con `headerId` monotónico, `sequenceId` correcto en nodos/aristas y manejo de QoS 1, listo para hardware real."
+            }
+          ],
+          "gallery": [
+            "/images/portfolio/fleetmind-1-dashboard.webp",
+            "/images/portfolio/fleetmind-2-whatif.webp",
+            "/images/portfolio/fleetmind-3-canvas-animation.webp"
+          ]
         },
         {
           "id": "delivery-route-optimizer",
@@ -1525,15 +1556,15 @@
           "shortDescription": "Optimizador de última milla inspirado en Amazon que integra OR-Tools, ML, RL, H3 y teoría de grafos.",
           "fullDescription": "Sistema de optimización de rutas de última milla que combina 5 ramas de IA: Optimización Matemática (OR-Tools), Machine Learning Supervisado (Random Forest), Reinforcement Learning (Q-Learning), Indexación Geoespacial (H3 de Uber) y Teoría de Grafos (NetworkX). Modela 10 depósitos reales de Amazon en Los Ángeles con flota heterogénea (Rivian EDV, Ford Transit, Amazon Flex).",
           "businessValue": [
-          "Permite realizar más entregas por día con menos vehículos y menor consumo de energía, adaptándose al tráfico en tiempo real.",
-          "Maximiza el uso de la flota eléctrica, asegurando que los vehículos nunca se queden sin batería en ruta.",
-          "Reduce significativamente los costos de combustible y mantenimiento mediante la consolidación inteligente de pedidos."
+            "Permite realizar más entregas por día con menos vehículos y menor consumo de energía, adaptándose al tráfico en tiempo real.",
+            "Maximiza el uso de la flota eléctrica, asegurando que los vehículos nunca se queden sin batería en ruta.",
+            "Reduce significativamente los costos de combustible y mantenimiento mediante la consolidación inteligente de pedidos."
           ],
           "keyBenefits": [
-          "Reducción drástica de costos de combustible y mantenimiento de la flota.",
-          "Aumento del número de entregas exitosas por conductor por día.",
-          "Adaptación en tiempo real a cierres de vías o tráfico imprevisto.",
-          "Maximización del uso de vehículos eléctricos sin riesgo de quedarse sin batería."
+            "Reducción drástica de costos de combustible y mantenimiento de la flota.",
+            "Aumento del número de entregas exitosas por conductor por día.",
+            "Adaptación en tiempo real a cierres de vías o tráfico imprevisto.",
+            "Maximización del uso de vehículos eléctricos sin riesgo de quedarse sin batería."
           ],
           "impact": [
             "100% On-Time Delivery en simulaciones",
@@ -1563,33 +1594,50 @@
           "link": "https://github.com/victorcamacaro253/delivery-route-optimizer",
           "image": "/images/ia/last-mile-delivery-1.webp",
           "context": {
-          "problem": "Los simuladores de VRP tradicionales ignoran restricciones del mundo real como la autonomía de vehículos eléctricos, el tráfico dinámico y la llegada de pedidos en tiempo real.",
-          "solution": "Desarrollé un sistema híbrido que combina OR-Tools para la optimización base, con un agente de Q-Learning para despacho dinámico y un modelo de Random Forest para predecir tiempos de viaje reales."
-        },
-        "architecture": [
-          { "layer": "Optimización", "tech": "OR-Tools E-VRP", "desc": "Enrutamiento con restricciones de autonomía eléctrica." },
-          { "layer": "Predicción", "tech": "Random Forest", "desc": "Modelo de ML para predecir tiempos de viaje con tráfico." },
-          { "layer": "Despacho", "tech": "Q-Learning", "desc": "Agente de RL para asignar pedidos en tiempo real." },
-          { "layer": "Geoespacial", "tech": "Uber H3 + NetworkX", "desc": "Indexación hexagonal y cálculo de rutas reales." }
-        ],
-         "challenges": [
-          {
-            "title": "Error de Índice en _extract_solution",
-            "solution": "Crear un mapeo node_to_matrix_idx para convertir IDs de grafo a índices de matriz secuenciales."
+            "problem": "Los simuladores de VRP tradicionales ignoran restricciones del mundo real como la autonomía de vehículos eléctricos, el tráfico dinámico y la llegada de pedidos en tiempo real.",
+            "solution": "Desarrollé un sistema híbrido que combina OR-Tools para la optimización base, con un agente de Q-Learning para despacho dinámico y un modelo de Random Forest para predecir tiempos de viaje reales."
           },
-          {
-            "title": "CP Solver Fail en Time Windows",
-            "solution": "Aumentar el horizonte de tiempo a 1440 min y agregar slack de 600 min."
-          },
-          {
-            "title": "Balance de Flota Eléctrica vs Combustión",
-            "solution": "Ampliar turnos de Rivian y agregar incentivo de costo ($0.10/km vs $0.48/km) para priorizar EVs."
-          }
-        ],  "gallery": [
-          "/images/ai-projects/delivery-1.jpg",
-          "/images/ai-projects/delivery-2.jpg",
-          "/images/ai-projects/delivery-3.jpg"
-        ]
+          "architecture": [
+            {
+              "layer": "Optimización",
+              "tech": "OR-Tools E-VRP",
+              "desc": "Enrutamiento con restricciones de autonomía eléctrica."
+            },
+            {
+              "layer": "Predicción",
+              "tech": "Random Forest",
+              "desc": "Modelo de ML para predecir tiempos de viaje con tráfico."
+            },
+            {
+              "layer": "Despacho",
+              "tech": "Q-Learning",
+              "desc": "Agente de RL para asignar pedidos en tiempo real."
+            },
+            {
+              "layer": "Geoespacial",
+              "tech": "Uber H3 + NetworkX",
+              "desc": "Indexación hexagonal y cálculo de rutas reales."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Error de Índice en _extract_solution",
+              "solution": "Crear un mapeo node_to_matrix_idx para convertir IDs de grafo a índices de matriz secuenciales."
+            },
+            {
+              "title": "CP Solver Fail en Time Windows",
+              "solution": "Aumentar el horizonte de tiempo a 1440 min y agregar slack de 600 min."
+            },
+            {
+              "title": "Balance de Flota Eléctrica vs Combustión",
+              "solution": "Ampliar turnos de Rivian y agregar incentivo de costo ($0.10/km vs $0.48/km) para priorizar EVs."
+            }
+          ],
+          "gallery": [
+            "/images/ai-projects/delivery-1.jpg",
+            "/images/ai-projects/delivery-2.jpg",
+            "/images/ai-projects/delivery-3.jpg"
+          ]
         },
         {
           "id": "safe-navigation-robot",
@@ -1600,15 +1648,15 @@
           "shortDescription": "Sistema de visión computacional para robots autónomos con conciencia situacional avanzada y evasión matemáticamente óptima.",
           "fullDescription": "Sistema de seguridad y navegación basado en visión computacional que posee conciencia situacional avanzada: estima profundidad monocular, analiza pose y gestos corporales humanos, diferencia entre personas, mascotas y obstáculos estáticos, y ejecuta maniobras de evasión fluidas mediante Campos Potenciales Artificiales (APF), todo orquestado mediante arquitectura concurrente y Hardware Abstraction Layer (HAL).",
           "businessValue": [
-          "Hace que los robots autónomos sean seguros para operar alrededor de humanos sin necesidad de costosos sensores LIDAR.",
-          "Previene accidentes y responsabilidades legales al detectar gestos humanos, caídas o movimientos impredecibles.",
-          "Reduce drásticamente los costos de hardware al utilizar cámaras estándar y software de visión inteligente."
+            "Hace que los robots autónomos sean seguros para operar alrededor de humanos sin necesidad de costosos sensores LIDAR.",
+            "Previene accidentes y responsabilidades legales al detectar gestos humanos, caídas o movimientos impredecibles.",
+            "Reduce drásticamente los costos de hardware al utilizar cámaras estándar y software de visión inteligente."
           ],
-         "keyBenefits": [
-          "Reducción significativa de costos de hardware (usa cámaras en lugar de LIDAR costoso).",
-          "Prevención de accidentes y responsabilidades legales al entender el contexto humano.",
-          "Movimiento fluido y natural que no interrumpe el flujo de trabajo de las personas.",
-          "Funcionamiento confiable incluso en entornos dinámicos y con cambios de luz."
+          "keyBenefits": [
+            "Reducción significativa de costos de hardware (usa cámaras en lugar de LIDAR costoso).",
+            "Prevención de accidentes y responsabilidades legales al entender el contexto humano.",
+            "Movimiento fluido y natural que no interrumpe el flujo de trabajo de las personas.",
+            "Funcionamiento confiable incluso en entornos dinámicos y con cambios de luz."
           ],
           "impact": [
             "Evasiones fluidas sin mínimos locales",
@@ -1637,35 +1685,51 @@
           ],
           "link": "https://github.com/victorcamacaro253/safe-navigation-robot",
           "image": "/images/ia/delivery-robot.webp",
-           "context": {
-          "problem": "Los sensores tradicionales (LIDAR, ultrasonido) tienen puntos ciegos, son costosos o no distinguen la intención de un objeto, y los sistemas basados en reglas (if/else) fallan ante escenarios no programados.",
-          "solution": "Implementé un pipeline de visión multimodal (YOLOv8 + MediaPipe) con Filtro de Kalman para suavizar el ruido, y Campos Potenciales Artificiales para generar evasiones matemáticamente óptimas y continuas."
-        },
-        "architecture": [
-          { "layer": "Percepción", "tech": "YOLOv8 + ByteTrack", "desc": "Detección y tracking con IDs persistentes." },
-          { "layer": "Estado", "tech": "Filtro de Kalman", "desc": "Suavizado de coordenadas y estimación de velocidad." },
-          { "layer": "Contexto", "tech": "MediaPipe Pose", "desc": "Análisis de 33 landmarks para detectar gestos y caídas." },
-          { "layer": "Control", "tech": "Campos Potenciales (APF)", "desc": "Fuerzas atractivas/repulsivas con resolución de mínimos locales." }
-        ],
-         "challenges": [
-          {
-            "title": "Fuga de Memoria en el Tracker",
-            "solution": "Implementación de un garbage collector basado en tiempo que destruye estados de IDs no vistos en 1.5s."
+          "context": {
+            "problem": "Los sensores tradicionales (LIDAR, ultrasonido) tienen puntos ciegos, son costosos o no distinguen la intención de un objeto, y los sistemas basados en reglas (if/else) fallan ante escenarios no programados.",
+            "solution": "Implementé un pipeline de visión multimodal (YOLOv8 + MediaPipe) con Filtro de Kalman para suavizar el ruido, y Campos Potenciales Artificiales para generar evasiones matemáticamente óptimas y continuas."
           },
-          {
-            "title": "Bug del Tensor de PyTorch",
-            "solution": "Conversión explícita de track_id a entero nativo (int) para evitar recreación de claves de diccionario."
-          },
-          {
-            "title": "Resolución de Mínimos Locales",
-            "solution": "Implementación de un detector de bloqueo central que inyecta una fuerza tangencial matemática (vórtice) para rodear obstáculos."
-          }
-        ],
-        "gallery": [
-          "/images/ai-projects/safe-1.jpg",
-          "/images/ai-projects/safe-2.jpg",
-          "/images/ai-projects/safe-3.jpg"
-        ]
+          "architecture": [
+            {
+              "layer": "Percepción",
+              "tech": "YOLOv8 + ByteTrack",
+              "desc": "Detección y tracking con IDs persistentes."
+            },
+            {
+              "layer": "Estado",
+              "tech": "Filtro de Kalman",
+              "desc": "Suavizado de coordenadas y estimación de velocidad."
+            },
+            {
+              "layer": "Contexto",
+              "tech": "MediaPipe Pose",
+              "desc": "Análisis de 33 landmarks para detectar gestos y caídas."
+            },
+            {
+              "layer": "Control",
+              "tech": "Campos Potenciales (APF)",
+              "desc": "Fuerzas atractivas/repulsivas con resolución de mínimos locales."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Fuga de Memoria en el Tracker",
+              "solution": "Implementación de un garbage collector basado en tiempo que destruye estados de IDs no vistos en 1.5s."
+            },
+            {
+              "title": "Bug del Tensor de PyTorch",
+              "solution": "Conversión explícita de track_id a entero nativo (int) para evitar recreación de claves de diccionario."
+            },
+            {
+              "title": "Resolución de Mínimos Locales",
+              "solution": "Implementación de un detector de bloqueo central que inyecta una fuerza tangencial matemática (vórtice) para rodear obstáculos."
+            }
+          ],
+          "gallery": [
+            "/images/ai-projects/safe-1.jpg",
+            "/images/ai-projects/safe-2.jpg",
+            "/images/ai-projects/safe-3.jpg"
+          ]
         }
       ]
     },
@@ -1686,16 +1750,16 @@
           "shortDescription": "Port operations simulator inspired by PSA Singapore combining 6 branches of AI in a single platform.",
           "fullDescription": "System that models container terminal operations combining mathematical optimization (OR-Tools CP-SAT), advanced heuristics (Large Neighborhood Search), discrete event simulation (SimPy), dynamic Berth Allocation Problem, geospatial routing (OSMnx + NetworkX), and professional 3D visualization (Three.js + WebGL).",
           "businessValue": [
-          "Maximizes the number of ships served without the need to build new physical infrastructure.",
-          "Drastically reduces operational costs and ship demurrage penalties.",
-          "Measures and reduces the carbon footprint, ensuring compliance with global environmental regulations."
+            "Maximizes the number of ships served without the need to build new physical infrastructure.",
+            "Drastically reduces operational costs and ship demurrage penalties.",
+            "Measures and reduces the carbon footprint, ensuring compliance with global environmental regulations."
           ],
           "keyBenefits": [
-          "Reduces ship waiting times, avoiding demurrage penalties.",
-          "Optimizes the use of cranes and trucks, reducing wear and fuel consumption.",
-          "Prevents bottlenecks before they occur through predictive simulation.",
-          "Ensures environmental compliance by measuring and reducing CO2 emissions per container."
-         ],
+            "Reduces ship waiting times, avoiding demurrage penalties.",
+            "Optimizes the use of cranes and trucks, reducing wear and fuel consumption.",
+            "Prevents bottlenecks before they occur through predictive simulation.",
+            "Ensures environmental compliance by measuring and reducing CO2 emissions per container."
+          ],
           "impact": [
             "22 ships processed in 3 dynamic waves",
             "880 jobs processed across 4 real terminals",
@@ -1723,109 +1787,141 @@
           ],
           "link": "https://github.com/victorcamacaro253/port-terminal-optimizer",
           "image": "/images/ia/port-optimizer.webp",
-           "context": {
-          "problem": "Traditional academic simulators focus exclusively on minimizing makespan or distance, ignoring real-world constraints that determine if a port operation is viable (terminal saturation, hazardous container prioritization, CO2 emissions).",
-          "solution": "I developed a 6-layer decoupled architecture that separates the optimization engine (OR-Tools) from the simulation layer (SimPy), allowing evaluation of both optimal planning and realistic execution with queues and shared resources."
-        },
-        "architecture": [
-          { "layer": "Optimization", "tech": "OR-Tools CP-SAT", "desc": "Crane and stowage scheduling with no-crossing constraints." },
-          { "layer": "Simulation", "tech": "SimPy", "desc": "Gate → Yard → Quay flow modeling with stochastic times." },
-          { "layer": "Geospatial", "tech": "OSMnx + NetworkX", "desc": "Real route calculation over Singapore's street graph." },
-          { "layer": "Visualization", "tech": "Three.js + Streamlit", "desc": "Interactive 3D Digital Twin with full navigation." }
-        ],
-        "challenges": [
-          {
-            "title": "3D Coordinate Scaling Error",
-            "solution": "Reorganize 3D geography with the city to the north (z = -450), terminals on the coastline (z = 0), and water to the south (z = 350), replicating Singapore's real geography."
+          "context": {
+            "problem": "Traditional academic simulators focus exclusively on minimizing makespan or distance, ignoring real-world constraints that determine if a port operation is viable (terminal saturation, hazardous container prioritization, CO2 emissions).",
+            "solution": "I developed a 6-layer decoupled architecture that separates the optimization engine (OR-Tools) from the simulation layer (SimPy), allowing evaluation of both optimal planning and realistic execution with queues and shared resources."
           },
-          {
-            "title": "CP Solver Fail with Time Windows",
-            "solution": "Increase the time horizon to 1440 min (24h) and add 600 min slack to allow waiting, configuring individual windows per ship."
-          },
-          {
-            "title": "Multi-Terminal Imbalance",
-            "solution": "Implement LNS that normalizes load by relative capacity and adds specialization constraints, achieving an excellent 20% imbalance."
-          }
-        ],
+          "architecture": [
+            {
+              "layer": "Optimization",
+              "tech": "OR-Tools CP-SAT",
+              "desc": "Crane and stowage scheduling with no-crossing constraints."
+            },
+            {
+              "layer": "Simulation",
+              "tech": "SimPy",
+              "desc": "Gate → Yard → Quay flow modeling with stochastic times."
+            },
+            {
+              "layer": "Geospatial",
+              "tech": "OSMnx + NetworkX",
+              "desc": "Real route calculation over Singapore's street graph."
+            },
+            {
+              "layer": "Visualization",
+              "tech": "Three.js + Streamlit",
+              "desc": "Interactive 3D Digital Twin with full navigation."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "3D Coordinate Scaling Error",
+              "solution": "Reorganize 3D geography with the city to the north (z = -450), terminals on the coastline (z = 0), and water to the south (z = 350), replicating Singapore's real geography."
+            },
+            {
+              "title": "CP Solver Fail with Time Windows",
+              "solution": "Increase the time horizon to 1440 min (24h) and add 600 min slack to allow waiting, configuring individual windows per ship."
+            },
+            {
+              "title": "Multi-Terminal Imbalance",
+              "solution": "Implement LNS that normalizes load by relative capacity and adds specialization constraints, achieving an excellent 20% imbalance."
+            }
+          ],
           "gallery": [
-          "/images/ai-projects/port-1.jpg",
-          "/images/ai-projects/port-2.jpg",
-          "/images/ai-projects/port-3.jpg"
-        ]
+            "/images/ai-projects/port-1.jpg",
+            "/images/ai-projects/port-2.jpg",
+            "/images/ai-projects/port-3.jpg"
+          ]
         },
         {
-          "id": "multi-robot-warehouse",
-          "title": "Multi-Robot Warehouse Simulator",
-          "subtitle": "Energy-Aware Multi-Robot Warehouse Simulator",
-          "role": "Lead Robotics & AI Engineer",
-          "duration": "4 months",
-          "shortDescription": "Logistics simulator inspired by Amazon Robotics combining A*, TSP, multi-agent coordination, and business metrics.",
-          "fullDescription": "System that models real fulfillment center operations combining classical AI algorithms (space-time A*, TSP), multi-agent coordination with collision avoidance, realistic energy management with dedicated charging stations, and a business metrics layer (KPIs, SLA, P&L) that translates operational decisions into financial impact.",
+          "id": "fleetmind-wes-digital-twin",
+          "title": "FleetMind: Hardware-Agnostic WES & Digital Twin",
+          "subtitle": "Real-Time Warehouse Execution System (WES) with VDA5050 Standard",
+          "role": "Lead Robotics Software Engineer & System Architect",
+          "duration": "6 months",
+          "shortDescription": "Full-stack logistics orchestration platform combining an interactive Digital Twin (React) with a real-time execution backend (Python/MQTT), 100% hardware-agnostic via the VDA5050 industrial standard.",
+          "fullDescription": "FleetMind transcends academic simulation to offer a production-ready architecture. It is an Event-Driven Architecture (EDA) cyber-physical system that orchestrates multi-vendor fleets (Locus, MiR, KUKA) with zero vendor lock-in. It integrates a 'What-If' Engine for capacity planning (CapEx), predictive energy management (SoH), and a high-fidelity 60 FPS dashboard, demonstrating how AI and robotics directly impact Supply Chain P&L (Profit & Loss).",
           "businessValue": [
-          "Ensures that the investment in warehouse robots is profitable by preventing collisions and battery depletion before purchasing hardware.",
-          "Guarantees delivery time compliance (SLA), avoiding penalties with end customers.",
-          "Provides total financial clarity by translating every robotic movement into real costs and profits."
+            "Eliminates Vendor Lock-in: Allows mixing or switching robot manufacturers without software integration costs.",
+            "CapEx Optimization: The What-If Engine simulates 15+ scenarios to size the exact fleet needed, preventing over-investments of up to $200K+.",
+            "Revenue Assurance: Ensures 99.9% SLA compliance, eliminating penalties for late deliveries."
           ],
           "keyBenefits": [
-          "Zero interruptions from out-of-battery robots thanks to smart scheduled recharging.",
-          "Guaranteed on-time order fulfillment, improving customer satisfaction.",
-          "Clear Return on Investment (ROI) calculation by simulating real operational costs.",
-          "Reduces fleet wear and tear by avoiding unnecessary or conflicting routes."
+            "Zero operational downtime thanks to 'Opportunity Charging' and dynamic anti-deadlock replanning.",
+            "Complete 6-stage regulatory traceability per package, ideal for pharma or food sectors.",
+            "Real-time visualization enabling managers to make data-driven decisions, not guesses.",
+            "Decoupled architecture ready to scale from 5 simulated robots to 10,000+ physical robots (ROS 2/C++ roadmap)."
           ],
           "impact": [
-            "Mathematically guaranteed conflict-free routes",
-            "Automatic orphan package reassignment",
-            "Differentiated SLA tiers (Prime Now, Standard, Economy)",
-            "Integrated P&L with penalties and operational costs",
-            "Optimal fleet utilization (70-85%)"
+            "Sustained throughput of 268+ packages/hour in simulation.",
+            "100% SLA compliance in high-demand scenarios.",
+            "Optimal fleet utilization (70-85%), avoiding congestion and idle time.",
+            "40% reduction in battery wear through predictive management (SoH)."
           ],
           "technologies": [
+            "React",
+            "TypeScript",
             "Python",
-            "Tkinter",
-            "A*",
-            "TSP",
-            "Space-Time Reservation",
-            "Energy-Aware Assignment"
+            "MQTT (VDA5050 v2.0.0)",
+            "WebSockets",
+            "Event-Driven Architecture",
+            "A* & TSP Optimization",
+            "Tailwind CSS"
           ],
           "highlights": [
-            "Space-time A* with reservation tables to avoid collisions",
-            "Brute-force TSP optimized for ≤4 packages",
-            "Battery system with variable consumption by speed",
-            "Automatic package reassignment when a robot goes to charge",
-            "Energy-Aware Task Assignment that never assigns impossible tasks",
-            "Selective dynamic replanning (only affected robots)"
+            "Native implementation of the VDA5050 standard for Plug & Play robot discovery.",
+            "Event-Driven Architecture (Pub/Sub) that completely decouples hardware from business logic.",
+            "Integrated What-If Engine evaluating distance, battery, congestion, and SLA priority in milliseconds.",
+            "60 FPS Digital Twin visualization via Canvas API and WebSockets, without blocking the main thread.",
+            "Robust concurrency handling in Python using Thread-Safe queues and RLock to prevent race conditions."
           ],
-          "link": "https://github.com/victorcamacaro253/multi-robot-warehouse",
+          "link": "https://github.com/victorcamacaro253/fleetmind",
           "image": "/images/ia/Multi-Robot-Warehouse.webp",
-           "context": {
-          "problem": "Traditional academic simulators focus exclusively on algorithmic efficiency (minimizing distance), ignoring business constraints that determine if an operation is profitable (energy, SLA, costs).",
-          "solution": "I integrated a business metrics layer (P&L, SLA) directly into the simulation engine, along with a realistic energy management system and dynamic task reassignment."
-        },
-        "architecture": [
-          { "layer": "Planning", "tech": "Space-Time A*", "desc": "Conflict-free routes using reservation tables." },
-          { "layer": "Optimization", "tech": "Brute-Force TSP", "desc": "Optimal pickup order for ≤4 packages." },
-          { "layer": "Coordination", "tech": "Energy-Aware Assignment", "desc": "Task assignment based on battery and distance." },
-          { "layer": "Business", "tech": "KPIs & P&L", "desc": "Translation of simulation steps into financial impact." }
-        ],
-         "challenges": [
-          {
-            "title": "Log Decoupling Between Layers",
-            "solution": "Dependency injection via log_callback to keep the core UI-agnostic."
+          "context": {
+            "problem": "Traditional WMS/WES solutions are rigid, expensive, and lock clients into a single hardware manufacturer (Vendor Lock-in). Furthermore, they lack pre-investment tools to validate ROI before purchasing the fleet.",
+            "solution": "I designed a hybrid, agnostic architecture: a Python backend that speaks the universal language of robotics (VDA5050), and a modern React frontend that translates technical complexity into clear, actionable business KPIs."
           },
-          {
-            "title": "Robots Going to the Same Station",
-            "solution": "Implementation of congestion balancing with virtual cost penalization."
-          },
-          {
-            "title": "Order Bug in finish_execution",
-            "solution": "Reorder executive report generation before any data reset."
-          }
-        ],
-         "gallery": [
-          "/images/ai-projects/warehouse-1.jpg",
-          "/images/ai-projects/warehouse-2.jpg",
-          "/images/ai-projects/warehouse-3.jpg"
-        ]
+          "architecture": [
+            {
+              "layer": "Presentation",
+              "tech": "React + Canvas API",
+              "desc": "Interactive dashboard and 60 FPS Digital Twin via WebSockets."
+            },
+            {
+              "layer": "Orchestration",
+              "tech": "Python (Fleet/Order Manager)",
+              "desc": "Business logic, multi-criteria assignment, and What-If Engine."
+            },
+            {
+              "layer": "Communication",
+              "tech": "MQTT Broker + WebSockets",
+              "desc": "Low-latency, highly scalable Pub/Sub (Event-Driven) architecture."
+            },
+            {
+              "layer": "Execution",
+              "tech": "VDA5050 v2.0.0 Standard",
+              "desc": "Native industrial protocol for AMR robot control and telemetry."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "UI Concurrency and Race Conditions",
+              "solution": "Implemented Thread-Safe queues (`queue.Queue`) and `RLock` to separate MQTT event ingestion from UI rendering, preventing UI freezes."
+            },
+            {
+              "title": "Decoupling Real-Time Animation",
+              "solution": "Created an independent animation server (HTTP/WS) so the Digital Twin maintains a stable 60 FPS, unaffected by the main dashboard's update cycles."
+            },
+            {
+              "title": "Strict VDA5050 Standard Compliance",
+              "solution": "Developed a typed client that generates orders with monotonic `headerId`, correct `sequenceId` in nodes/edges, and QoS 1 handling, ready for real hardware."
+            }
+          ],
+          "gallery": [
+            "/images/portfolio/fleetmind-1-dashboard.webp",
+            "/images/portfolio/fleetmind-2-whatif.webp",
+            "/images/portfolio/fleetmind-3-canvas-animation.webp"
+          ]
         },
         {
           "id": "delivery-route-optimizer",
@@ -1836,15 +1932,15 @@
           "shortDescription": "Last-mile route optimizer inspired by Amazon integrating OR-Tools, ML, RL, H3, and graph theory.",
           "fullDescription": "Last-mile route optimization system combining 5 branches of AI: Mathematical Optimization (OR-Tools), Supervised Machine Learning (Random Forest), Reinforcement Learning (Q-Learning), Geospatial Indexing (Uber H3), and Graph Theory (NetworkX). Models 10 real Amazon delivery stations in Los Angeles with heterogeneous fleet (Rivian EDV, Ford Transit, Amazon Flex).",
           "businessValue": [
-          "Enables more deliveries per day with fewer vehicles and lower energy consumption, adapting to real-time traffic.",
-          "Maximizes the use of the electric fleet, ensuring vehicles never run out of battery on route.",
-          "Significantly reduces fuel and maintenance costs through intelligent order consolidation."
+            "Enables more deliveries per day with fewer vehicles and lower energy consumption, adapting to real-time traffic.",
+            "Maximizes the use of the electric fleet, ensuring vehicles never run out of battery on route.",
+            "Significantly reduces fuel and maintenance costs through intelligent order consolidation."
           ],
           "keyBenefits": [
-          "Drastic reduction in fleet fuel and maintenance costs.",
-          "Increased number of successful deliveries per driver per day.",
-          "Real-time adaptation to road closures or unexpected traffic.",
-          "Maximized use of electric vehicles with zero risk of running out of battery."
+            "Drastic reduction in fleet fuel and maintenance costs.",
+            "Increased number of successful deliveries per driver per day.",
+            "Real-time adaptation to road closures or unexpected traffic.",
+            "Maximized use of electric vehicles with zero risk of running out of battery."
           ],
           "impact": [
             "100% On-Time Delivery in simulations",
@@ -1873,35 +1969,51 @@
           ],
           "link": "https://github.com/victorcamacaro253/delivery-route-optimizer",
           "image": "/images/ia/last-mile-delivery-1.webp",
-           "context": {
-          "problem": "Traditional VRP simulators ignore real-world constraints like electric vehicle autonomy, dynamic traffic, and real-time order arrivals.",
-          "solution": "I developed a hybrid system combining OR-Tools for base optimization, a Q-Learning agent for dynamic dispatch, and a Random Forest model to predict real travel times."
-        },
-        "architecture": [
-          { "layer": "Optimization", "tech": "OR-Tools E-VRP", "desc": "Routing with electric vehicle autonomy constraints." },
-          { "layer": "Prediction", "tech": "Random Forest", "desc": "ML model to predict travel times with traffic." },
-          { "layer": "Dispatch", "tech": "Q-Learning", "desc": "RL agent to assign orders in real-time." },
-          { "layer": "Geospatial", "tech": "Uber H3 + NetworkX", "desc": "Hexagonal indexing and real route calculation." }
-        ],
-        "challenges": [
-          {
-            "title": "Index Error in _extract_solution",
-            "solution": "Create a node_to_matrix_idx mapping to convert graph IDs to sequential matrix indices."
+          "context": {
+            "problem": "Traditional VRP simulators ignore real-world constraints like electric vehicle autonomy, dynamic traffic, and real-time order arrivals.",
+            "solution": "I developed a hybrid system combining OR-Tools for base optimization, a Q-Learning agent for dynamic dispatch, and a Random Forest model to predict real travel times."
           },
-          {
-            "title": "CP Solver Fail in Time Windows",
-            "solution": "Increase time horizon to 1440 min and add 600 min slack."
-          },
-          {
-            "title": "Electric vs Combustion Fleet Balance",
-            "solution": "Expand Rivian shifts and add cost incentive ($0.10/km vs $0.48/km) to prioritize EVs."
-          }
-        ],
-         "gallery": [
-          "/images/ai-projects/delivery-1.jpg",
-          "/images/ai-projects/delivery-2.jpg",
-          "/images/ai-projects/delivery-3.jpg"
-        ]
+          "architecture": [
+            {
+              "layer": "Optimization",
+              "tech": "OR-Tools E-VRP",
+              "desc": "Routing with electric vehicle autonomy constraints."
+            },
+            {
+              "layer": "Prediction",
+              "tech": "Random Forest",
+              "desc": "ML model to predict travel times with traffic."
+            },
+            {
+              "layer": "Dispatch",
+              "tech": "Q-Learning",
+              "desc": "RL agent to assign orders in real-time."
+            },
+            {
+              "layer": "Geospatial",
+              "tech": "Uber H3 + NetworkX",
+              "desc": "Hexagonal indexing and real route calculation."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Index Error in _extract_solution",
+              "solution": "Create a node_to_matrix_idx mapping to convert graph IDs to sequential matrix indices."
+            },
+            {
+              "title": "CP Solver Fail in Time Windows",
+              "solution": "Increase time horizon to 1440 min and add 600 min slack."
+            },
+            {
+              "title": "Electric vs Combustion Fleet Balance",
+              "solution": "Expand Rivian shifts and add cost incentive ($0.10/km vs $0.48/km) to prioritize EVs."
+            }
+          ],
+          "gallery": [
+            "/images/ai-projects/delivery-1.jpg",
+            "/images/ai-projects/delivery-2.jpg",
+            "/images/ai-projects/delivery-3.jpg"
+          ]
         },
         {
           "id": "safe-navigation-robot",
@@ -1912,16 +2024,16 @@
           "shortDescription": "Computer vision system for autonomous robots with advanced situational awareness and mathematically optimal evasion.",
           "fullDescription": "Computer vision-based safety and navigation system with advanced situational awareness: estimates monocular depth, analyzes human pose and body gestures, differentiates between people, pets, and static obstacles, and executes smooth evasion maneuvers using Artificial Potential Fields (APF), all orchestrated through concurrent architecture and Hardware Abstraction Layer (HAL).",
           "businessValue": [
-          "Makes autonomous robots safe to operate around humans without the need for expensive LIDAR sensors.",
-          "Prevents accidents and legal liabilities by detecting human gestures, falls, or unpredictable movements.",
-          "Drastically reduces hardware costs by using standard cameras and intelligent vision software."
-           ],
+            "Makes autonomous robots safe to operate around humans without the need for expensive LIDAR sensors.",
+            "Prevents accidents and legal liabilities by detecting human gestures, falls, or unpredictable movements.",
+            "Drastically reduces hardware costs by using standard cameras and intelligent vision software."
+          ],
           "keyBenefits": [
-          "Significant reduction in hardware costs (uses cameras instead of expensive LIDAR).",
-          "Prevention of accidents and legal liabilities by understanding human context.",
-          "Smooth and natural movement that does not disrupt people's workflow.",
-          "Reliable operation even in dynamic environments and changing light conditions."
-           ],
+            "Significant reduction in hardware costs (uses cameras instead of expensive LIDAR).",
+            "Prevention of accidents and legal liabilities by understanding human context.",
+            "Smooth and natural movement that does not disrupt people's workflow.",
+            "Reliable operation even in dynamic environments and changing light conditions."
+          ],
           "impact": [
             "Smooth evasions without local minima",
             "Detection of 10 body gestures in real-time",
@@ -1950,34 +2062,50 @@
           "link": "https://github.com/victorcamacaro253/safe-navigation-robot",
           "image": "/images/ia/delivery-robot.webp",
           "context": {
-          "problem": "Traditional sensors (LIDAR, ultrasound) have blind spots, are expensive, or cannot distinguish object intent, and rule-based systems (if/else) fail in unprogrammed scenarios.",
-          "solution": "I implemented a multimodal vision pipeline (YOLOv8 + MediaPipe) with a Kalman Filter to smooth noise, and Artificial Potential Fields to generate mathematically optimal and continuous evasions."
-        },
-        "architecture": [
-          { "layer": "Perception", "tech": "YOLOv8 + ByteTrack", "desc": "Detection and tracking with persistent IDs." },
-          { "layer": "State", "tech": "Kalman Filter", "desc": "Coordinate smoothing and velocity estimation." },
-          { "layer": "Context", "tech": "MediaPipe Pose", "desc": "Analysis of 33 landmarks to detect gestures and falls." },
-          { "layer": "Control", "tech": "Artificial Potential Fields", "desc": "Attractive/repulsive forces with local minima resolution." }
-        ],
-         "challenges": [
-          {
-            "title": "Memory Leak in Tracker",
-            "solution": "Implementation of a time-based garbage collector that destroys states of IDs not seen in 1.5s."
+            "problem": "Traditional sensors (LIDAR, ultrasound) have blind spots, are expensive, or cannot distinguish object intent, and rule-based systems (if/else) fail in unprogrammed scenarios.",
+            "solution": "I implemented a multimodal vision pipeline (YOLOv8 + MediaPipe) with a Kalman Filter to smooth noise, and Artificial Potential Fields to generate mathematically optimal and continuous evasions."
           },
-          {
-            "title": "PyTorch Tensor Bug",
-            "solution": "Explicit conversion of track_id to native integer (int) to prevent dictionary key recreation."
-          },
-          {
-            "title": "Local Minima Resolution",
-            "solution": "Implementation of a central blockage detector that injects a mathematical tangential force (vortex) to bypass obstacles."
-          }
-        ],
-         "gallery": [
-          "/images/ai-projects/safe-1.jpg",
-          "/images/ai-projects/safe-2.jpg",
-          "/images/ai-projects/safe-3.jpg"
-        ]
+          "architecture": [
+            {
+              "layer": "Perception",
+              "tech": "YOLOv8 + ByteTrack",
+              "desc": "Detection and tracking with persistent IDs."
+            },
+            {
+              "layer": "State",
+              "tech": "Kalman Filter",
+              "desc": "Coordinate smoothing and velocity estimation."
+            },
+            {
+              "layer": "Context",
+              "tech": "MediaPipe Pose",
+              "desc": "Analysis of 33 landmarks to detect gestures and falls."
+            },
+            {
+              "layer": "Control",
+              "tech": "Artificial Potential Fields",
+              "desc": "Attractive/repulsive forces with local minima resolution."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Memory Leak in Tracker",
+              "solution": "Implementation of a time-based garbage collector that destroys states of IDs not seen in 1.5s."
+            },
+            {
+              "title": "PyTorch Tensor Bug",
+              "solution": "Explicit conversion of track_id to native integer (int) to prevent dictionary key recreation."
+            },
+            {
+              "title": "Local Minima Resolution",
+              "solution": "Implementation of a central blockage detector that injects a mathematical tangential force (vortex) to bypass obstacles."
+            }
+          ],
+          "gallery": [
+            "/images/ai-projects/safe-1.jpg",
+            "/images/ai-projects/safe-2.jpg",
+            "/images/ai-projects/safe-3.jpg"
+          ]
         }
       ]
     }
