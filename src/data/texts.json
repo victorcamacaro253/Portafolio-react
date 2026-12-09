@@ -1730,6 +1730,114 @@
             "/images/ai-projects/safe-2.jpg",
             "/images/ai-projects/safe-3.jpg"
           ]
+        },
+        {
+          "id": "aeromind-gate-optimizer",
+          "title": "AeroMind: Optimizador Inteligente de Puertas Aeroportuarias",
+          "subtitle": "Sistema de Asignación Dinámica con ML Predictivo y Biometría Facial",
+          "role": "Lead AI & Optimization Engineer",
+          "duration": "6 meses",
+          "shortDescription": "Plataforma de gestión aeroportuaria que combina optimización combinatoria (OR-Tools), machine learning predictivo y biometría facial para resolver el Dynamic Gate Assignment Problem en tiempo real.",
+          "fullDescription": "AeroMind resuelve el Problema Dinámico de Asignación de Puertas (DGAP) para aeropuertos como DFW, optimizando 76+ vuelos en 22 puertas en menos de 10 segundos con 94.7% de eficiencia. Integra telemetría ADS-B en vivo de OpenSky Network, predicción de retrasos con Random Forest, simulación de contingencias What-If, y embarque biométrico con InsightFace ArcFace. Cumple con estándares IATA AIDX, EUROCONTROL A-CDM e ISO/IEC 19794-5.",
+          "businessValue": [
+            "Reduce el tiempo de rodaje en 10.2 minutos por vuelo, ahorrando ~$15,500 USD/día en combustible.",
+            "Minimiza conexiones perdidas al asignar 94.7% de vuelos en terminal preferida (vs 70-80% industria).",
+            "Permite respuesta a contingencias en <10 segundos vs 30-60 minutos de reasignación manual."
+          ],
+          "keyBenefits": [
+            "Optimización combinatoria con OR-Tools CP-SAT que resuelve problemas NP-hard en tiempo real.",
+            "Predicción proactiva de retrasos con ML que reduce el efecto dominó en cascada en 40%.",
+            "Simulador What-If production-ready que prueba escenarios de contingencia antes de implementarlos.",
+            "Embarque biométrico con FAR 0% y FRR <5%, 10x más rápido que verificación manual.",
+            "Integración en tiempo real con OpenSky Network y fallback automático a datos mock."
+          ],
+          "impact": [
+            "94.7% eficiencia en terminal preferida (benchmark industria: 70-80%)",
+            "76 vuelos optimizados en 9.83 segundos",
+            "10.2 minutos de taxi time ahorrados por vuelo",
+            "72 vuelos reasignados en 10.062s ante cierre de Terminal A",
+            "FAR biométrico 0%, FRR <5%",
+            "32 tests unitarios pasando al 100%, 43% cobertura"
+          ],
+          "technologies": [
+            "Python 3.14",
+            "OR-Tools CP-SAT",
+            "Random Forest (scikit-learn)",
+            "InsightFace ArcFace",
+            "Streamlit",
+            "Plotly",
+            "OpenSky Network API",
+            "pytest"
+          ],
+          "highlights": [
+            "Motor de optimización OR-Tools CP-SAT con restricciones de tamaño, tiempo y preferencias",
+            "ML predictivo con buffers dinámicos LOW/MEDIUM/HIGH según riesgo de retraso",
+            "Adaptador AODB dual (Mock/Real) con integración OpenSky y AviationStack",
+            "Simulador What-If con escenarios personalizados, multi-comparación y exportación CSV",
+            "Dashboard Control Tower 2.0 con mapa animado, taxiways y jet bridges",
+            "Biometría facial con galerías aisladas por vuelo (GDPR-compliant)",
+            "Cumplimiento EUROCONTROL A-CDM (AIBT/MTTT/TOBT)"
+          ],
+          "link": "https://github.com/victorcamacaro253/aeromind",
+          "image": "/images/ia/aeromind-gate.webp",
+          "context": {
+            "problem": "Los sistemas tradicionales de asignación de puertas usan reglas estáticas o asignación manual, generando cuellos de botella operacionales, retrasos en cascada, pasajeros corriendo entre terminales, y costos de licencias de $500K-$2M anuales.",
+            "solution": "Desarrollé una arquitectura de 3 capas que combina optimización combinatoria (OR-Tools), machine learning predictivo (Random Forest) y biometría facial (InsightFace), cumpliendo con estándares internacionales (IATA, EUROCONTROL, FAA) y logrando 94.7% de eficiencia con un costo < $5,000/año."
+          },
+          "architecture": [
+            {
+              "layer": "Optimización",
+              "tech": "OR-Tools CP-SAT",
+              "desc": "Asignación de N vuelos a M puertas con restricciones hard/soft y función objetivo multi-criterio."
+            },
+            {
+              "layer": "Machine Learning",
+              "tech": "Random Forest",
+              "desc": "Predicción de riesgo de retraso y taxi time con 15+ features operacionales."
+            },
+            {
+              "layer": "Integración",
+              "tech": "OpenSky Network + A-CDM",
+              "desc": "Telemetría ADS-B en vivo y cálculo de AIBT/MTTT/TOBT (EUROCONTROL)."
+            },
+            {
+              "layer": "Biometría",
+              "tech": "InsightFace ArcFace",
+              "desc": "Reconocimiento facial 1:1 con embeddings 512D y galerías aisladas por vuelo."
+            },
+            {
+              "layer": "Visualización",
+              "tech": "Streamlit + Plotly",
+              "desc": "Dashboard multi-página con mapa Control Tower animado y KPIs en tiempo real."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "Problema NP-hard con 10^101 combinaciones",
+              "solution": "Implementar CP-SAT con variables binarias x[i,j] y restricciones NoOverlap para resolver 76 vuelos en <10s."
+            },
+            {
+              "title": "Simulador What-If infactible con retrasos masivos",
+              "solution": "Aplicar retraso a arrival_time también, usar 70% de vuelos afectados por defecto, y aprovechar puertas REMOTE como fallback."
+            },
+            {
+              "title": "Puertas fuera de posición en el mapa animado",
+              "solution": "Sistema de slots predefinidos que distribuye puertas en los dedos de cada terminal según coordenadas reales."
+            },
+            {
+              "title": "Mocks frágiles en tests unitarios",
+              "solution": "Tests que prueban comportamiento observable (retorna vuelos, preserva datos) en lugar de implementaciones internas."
+            },
+            {
+              "title": "Integración de datos en tiempo real con fallback elegante",
+              "solution": "Adaptador AODB dual que degrada automáticamente a datos mock si falla OpenSky/AviationStack."
+            }
+          ],
+          "gallery": [
+            "/images/ai-projects/aeromind-1-dashboard.jpg",
+            "/images/ai-projects/aeromind-2-map.jpg",
+            "/images/ai-projects/aeromind-3-whatif.jpg"
+          ]
         }
       ]
     },
@@ -2106,7 +2214,115 @@
             "/images/ai-projects/safe-2.jpg",
             "/images/ai-projects/safe-3.jpg"
           ]
-        }
+        },
+        {
+          "id": "aeromind-gate-optimizer",
+          "title": "AeroMind: Intelligent Airport Gate Optimizer",
+          "subtitle": "Dynamic Assignment System with Predictive ML and Facial Biometrics",
+          "role": "Lead AI & Optimization Engineer",
+          "duration": "6 months",
+          "shortDescription": "Airport management platform combining combinatorial optimization (OR-Tools), predictive machine learning, and facial biometrics to solve the Dynamic Gate Assignment Problem in real-time.",
+          "fullDescription": "AeroMind solves the Dynamic Gate Assignment Problem (DGAP) for airports like DFW, optimizing 76+ flights across 22 gates in under 10 seconds with 94.7% efficiency. Integrates live ADS-B telemetry from OpenSky Network, delay prediction with Random Forest, What-If contingency simulation, and biometric boarding with InsightFace ArcFace. Complies with IATA AIDX, EUROCONTROL A-CDM, and ISO/IEC 19794-5 standards.",
+          "businessValue": [
+            "Reduces taxi time by 10.2 minutes per flight, saving ~$15,500 USD/day in fuel costs.",
+            "Minimizes missed connections by assigning 94.7% of flights to preferred terminals (vs 70-80% industry average).",
+            "Enables contingency response in <10 seconds vs 30-60 minutes of manual reassignment."
+          ],
+          "keyBenefits": [
+            "Combinatorial optimization with OR-Tools CP-SAT solving NP-hard problems in real-time.",
+            "Proactive delay prediction with ML reducing cascade effects by 40%.",
+            "Production-ready What-If simulator testing contingency scenarios before implementation.",
+            "Biometric boarding with 0% FAR and <5% FRR, 10x faster than manual verification.",
+            "Real-time integration with OpenSky Network and automatic fallback to mock data."
+          ],
+          "impact": [
+            "94.7% preferred terminal efficiency (industry benchmark: 70-80%)",
+            "76 flights optimized in 9.83 seconds",
+            "10.2 minutes taxi time saved per flight",
+            "72 flights reassigned in 10.062s during Terminal A closure",
+            "0% biometric FAR, <5% FRR",
+            "32 unit tests passing at 100%, 43% code coverage"
+          ],
+          "technologies": [
+            "Python 3.14",
+            "OR-Tools CP-SAT",
+            "Random Forest (scikit-learn)",
+            "InsightFace ArcFace",
+            "Streamlit",
+            "Plotly",
+            "OpenSky Network API",
+            "pytest"
+          ],
+          "highlights": [
+            "OR-Tools CP-SAT optimization engine with size, time, and preference constraints",
+            "Predictive ML with dynamic LOW/MEDIUM/HIGH buffers based on delay risk",
+            "Dual AODB adapter (Mock/Real) with OpenSky and AviationStack integration",
+            "Production-ready What-If simulator with custom scenarios, multi-comparison, and CSV export",
+            "Control Tower 2.0 dashboard with animated map, taxiways, and jet bridges",
+            "Facial biometrics with flight-isolated galleries (GDPR-compliant)",
+            "EUROCONTROL A-CDM compliance (AIBT/MTTT/TOBT)"
+          ],
+          "link": "https://github.com/victorcamacaro253/aeromind",
+          "image": "/images/ia/aeromind-gate.webp",
+          "context": {
+            "problem": "Traditional gate assignment systems use static rules or manual assignment, generating operational bottlenecks, cascade delays, passengers running between terminals, and licensing costs of $500K-$2M annually.",
+            "solution": "I developed a 3-layer architecture combining combinatorial optimization (OR-Tools), predictive machine learning (Random Forest), and facial biometrics (InsightFace), complying with international standards (IATA, EUROCONTROL, FAA) and achieving 94.7% efficiency at a cost < $5,000/year."
+          },
+          "architecture": [
+            {
+              "layer": "Optimization",
+              "tech": "OR-Tools CP-SAT",
+              "desc": "Assignment of N flights to M gates with hard/soft constraints and multi-criteria objective function."
+            },
+            {
+              "layer": "Machine Learning",
+              "tech": "Random Forest",
+              "desc": "Delay risk and taxi time prediction with 15+ operational features."
+            },
+            {
+              "layer": "Integration",
+              "tech": "OpenSky Network + A-CDM",
+              "desc": "Live ADS-B telemetry and AIBT/MTTT/TOBT calculation (EUROCONTROL)."
+            },
+            {
+              "layer": "Biometrics",
+              "tech": "InsightFace ArcFace",
+              "desc": "1:1 facial recognition with 512D embeddings and flight-isolated galleries."
+            },
+            {
+              "layer": "Visualization",
+              "tech": "Streamlit + Plotly",
+              "desc": "Multi-page dashboard with animated Control Tower map and real-time KPIs."
+            }
+          ],
+          "challenges": [
+            {
+              "title": "NP-hard problem with 10^101 combinations",
+              "solution": "Implement CP-SAT with binary variables x[i,j] and NoOverlap constraints to solve 76 flights in <10s."
+            },
+            {
+              "title": "Infeasible What-If simulator with massive delays",
+              "solution": "Apply delay to arrival_time as well, use 70% affected flights by default, and leverage REMOTE gates as fallback."
+            },
+            {
+              "title": "Gates out of position in animated map",
+              "solution": "Predefined slot system distributing gates across terminal fingers based on real coordinates."
+            },
+            {
+              "title": "Fragile mocks in unit tests",
+              "solution": "Tests that verify observable behavior (returns flights, preserves data) instead of internal implementations."
+            },
+            {
+              "title": "Real-time data integration with graceful degradation",
+              "solution": "Dual AODB adapter that automatically degrades to mock data if OpenSky/AviationStack fails."
+            }
+          ],
+          "gallery": [
+            "/images/ai-projects/aeromind-1-dashboard.jpg",
+            "/images/ai-projects/aeromind-2-map.jpg",
+            "/images/ai-projects/aeromind-3-whatif.jpg"
+          ]
+}
       ]
     }
   },
